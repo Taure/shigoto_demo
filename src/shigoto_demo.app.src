@@ -1,0 +1,24 @@
+%% -*- mode: erlang;erlang-indent-level: 4;indent-tabs-mode: nil -*-
+{application, shigoto_demo, [
+    {description, "shigoto_demo managed by Nova"},
+    {vsn, git},
+    {registered, []},
+    {mod, {shigoto_demo_app, []}},
+    {included_applications, []},
+    {applications, [
+        kernel,
+        stdlib,
+        pgo,
+        nova,
+        seki,
+        shigoto,
+        arizona_core,
+        arizona_nova,
+        shigoto_board
+    ]},
+    {env, []},
+    {modules, []},
+    {maintainers, []},
+    {licenses, ["Apache 2.0"]},
+    {links, []}
+]}.
