@@ -14,7 +14,8 @@
         shigoto,
         arizona_core,
         arizona_nova,
-        shigoto_board
+        shigoto_board,
+        nova_liveboard
     ]},
     {env, []},
     {modules, []},
