@@ -10,7 +10,7 @@ email(#{method := <<"POST">>} = Req) ->
         args => #{<<"to">> => To, <<"subject">> => <<"Hello">>},
         queue => <<"emails">>
     }),
-    {json, #{enqueued => true, job_id => maps:get(id, Job)}}.
+    {json, #{enqueued => true, job_id => job_id(Job)}}.
 
 report(#{method := <<"POST">>} = Req) ->
     Body = get_body(Req),
@@ -20,7 +20,7 @@ report(#{method := <<"POST">>} = Req) ->
         args => #{<<"type">> => ReportType},
         queue => <<"reports">>
     }),
-    {json, #{enqueued => true, job_id => maps:get(id, Job)}}.
+    {json, #{enqueued => true, job_id => job_id(Job)}}.
 
 webhook(#{method := <<"POST">>} = Req) ->
     Body = get_body(Req),
@@ -30,7 +30,7 @@ webhook(#{method := <<"POST">>} = Req) ->
         args => #{<<"url">> => Url, <<"payload">> => Body},
         queue => <<"webhooks">>
     }),
-    {json, #{enqueued => true, job_id => maps:get(id, Job)}}.
+    {json, #{enqueued => true, job_id => job_id(Job)}}.
 
 batch(#{method := <<"POST">>} = _Req) ->
     {ok, Batch} = shigoto:new_batch(#{
@@ -58,6 +58,9 @@ batch(#{method := <<"POST">>} = _Req) ->
 stats(#{method := <<"GET">>} = _Req) ->
     {ok, Counts} = shigoto_dashboard:job_counts(),
     {json, Counts}.
+
+job_id({conflict, #{id := Id}}) -> Id;
+job_id(#{id := Id}) -> Id.
 
 get_body(Req) ->
     case maps:get(json, Req, undefined) of
