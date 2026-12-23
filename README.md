@@ -49,6 +49,6 @@ Browse to `http://localhost:8080/shigoto` for the live dashboard with:
 ## Local development
 
 Uses `_checkouts/` symlinks for local dependencies:
-- arizona_core, arizona_nova, shigoto, shigoto_board
+- shigoto, shigoto_board, nova_liveboard
 
 Changes to any of these are picked up immediately on recompile.
