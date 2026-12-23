@@ -38,14 +38,21 @@ batch(#{method := <<"POST">>} = _Req) ->
         callback_args => #{<<"batch_type">> => <<"email_blast">>}
     }),
     BatchId = maps:get(id, Batch),
-    lists:foreach(fun(I) ->
-        shigoto:insert(#{
-            worker => demo_email_worker,
-            args => #{<<"to">> => iolist_to_binary([<<"user">>, integer_to_binary(I), <<"@example.com">>])},
-            queue => <<"emails">>,
-            batch => BatchId
-        })
-    end, lists:seq(1, 5)),
+    lists:foreach(
+        fun(I) ->
+            shigoto:insert(#{
+                worker => demo_email_worker,
+                args => #{
+                    <<"to">> => iolist_to_binary([
+                        <<"user">>, integer_to_binary(I), <<"@example.com">>
+                    ])
+                },
+                queue => <<"emails">>,
+                batch => BatchId
+            })
+        end,
+        lists:seq(1, 5)
+    ),
     {json, #{enqueued => true, batch_id => BatchId, jobs => 5}}.
 
 stats(#{method := <<"GET">>} = _Req) ->

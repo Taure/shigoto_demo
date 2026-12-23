@@ -10,11 +10,14 @@ perform(#{<<"type">> := Type} = _Args) ->
     Total = 1000 + rand:uniform(2000),
     Steps = 10,
     StepSize = Total div Steps,
-    lists:foreach(fun(I) ->
-        timer:sleep(StepSize),
-        Progress = min(100, (I * 100) div Steps),
-        logger:info(#{msg => <<"Report progress">>, type => Type, progress => Progress})
-    end, lists:seq(1, Steps)),
+    lists:foreach(
+        fun(I) ->
+            timer:sleep(StepSize),
+            Progress = min(100, (I * 100) div Steps),
+            logger:info(#{msg => <<"Report progress">>, type => Type, progress => Progress})
+        end,
+        lists:seq(1, Steps)
+    ),
     ok;
 perform(_) ->
     ok.
