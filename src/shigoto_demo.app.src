@@ -12,8 +12,6 @@
         nova,
         seki,
         shigoto,
-        arizona_core,
-        arizona_nova,
         shigoto_board,
         nova_liveboard
     ]},

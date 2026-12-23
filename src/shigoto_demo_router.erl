@@ -23,7 +23,9 @@ routes(_Environment) ->
             prefix => ~"",
             security => false,
             routes => [
-                {~"/", fun(_) -> {json, #{status => ~"ok", dashboard => ~"/shigoto"}} end, #{methods => [get]}}
+                {~"/", fun(_) -> {json, #{status => ~"ok", dashboard => ~"/shigoto"}} end, #{
+                    methods => [get]
+                }}
             ]
         }
     ].
